@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Language | Tompu Lalangoi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('assets/homepage.jpg') center/cover no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .selection-card {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 50px 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            animation: fadeInUp 0.8s ease-out;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .selection-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .selection-card p {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 35px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .lang-btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .lang-choice-btn {
+            padding: 16px;
+            border: 1px solid #eee;
+            background: white;
+            color: var(--primary);
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .lang-choice-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        .cancel-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="selection-card">
+        <span class="category-tag">Story Mode</span>
+        <h2>Choose Language</h2>
+        <p>Select your narration</p>
+        <div class="lang-btn-group">
+      <button onclick="startAR('en')" class="lang-choice-btn">English</button>
+      <button onclick="startAR('ms')" class="lang-choice-btn">Bahasa Melayu</button>
+      <button onclick="startAR('dus')" class="lang-choice-btn">Dusun</button>
+    </div>
+        <a href="index.html" class="cancel-link">← Return to Home</a>
+    </div>
+
+    <script>
+    function startAR(lang) {
+    localStorage.setItem('selectedLang', lang);
+
+    // Ensure this path matches your folder structure exactly
+    const targetUrl = "coding/AR_Engine/index.html?lang=" + lang;
+
+    console.log("Starting AR in: " + lang);
+    window.location.href = targetUrl;
+    }
+</script>
+</body>
+</html>

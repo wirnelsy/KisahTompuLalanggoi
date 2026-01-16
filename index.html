@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tompu Lalangoi | Digital Folklore</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="glass-nav">
+        <div class="logo">Tompu <span>Lalangoi</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active" id="nav-home">Home</a></li>
+            <li><a href="story.html" id="nav-story">Story</a></li>
+            <li><a href="characters.html" id="nav-chars">Characters</a></li>
+            <li><a href="about.html" id="nav-project">Project</a></li>
+        </ul>
+        <div class="lang-selector">
+            <button onclick="setLanguage('en')" id="btn-en">EN</button>
+            <button onclick="setLanguage('ms')" id="btn-ms">BM</button>
+            <button onclick="setLanguage('dus')" id="btn-dus">DUS</button>
+        </div>
+    </nav>
+
+    <main>
+        <header class="split-hero">
+            <div class="hero-image">
+                <div class="image-overlay">
+                    <span class="scroll-indicator">Scroll to Explore</span>
+                </div>
+            </div>
+            <div class="hero-content">
+                <div class="content-wrapper">
+                    <span class="category-tag" id="tag-category">Folklore of Sabah</span>
+                    <h1 id="main-title">Tompu Lalangoi</h1>
+                    <p class="tagline" id="tagline">"Respect the woods, or the woods will find you."</p>
+                    
+                    <div class="synopsis-box">
+                        <h3 id="lbl-synopsis">Synopsis</h3>
+                        <p id="txt-synopsis">Loading synopsis...</p>
+                    </div>
+
+                    <div class="cta-group">
+						<a href="story.html" class="primary-btn" id="btn-read-cta">Begin Reading</a>
+						<a href="characters.html" class="secondary-btn" id="btn-chars-cta">Characters</a>
+						<a href="ar-lang-select.html" class="secondary-btn" id="btn-ar-text">View in AR</a>
+					</div>
+                </div>
+            </div>
+        </header>
+
+    <div class="container-guide">
+    <div class="guide-intro">
+        <span class="category-tag">How to Use AR</span>
+        <h2 id="lbl-ar-guide" class="guide-title">AR Guide</h2>
+        <p class="guide-subtitle">Follow these 3 simple steps to see the story come to life in your room.</p>
+    </div>
+
+    <div class="tutorial-timeline">
+        <div class="timeline-item">
+            <div class="step-blob">01</div>
+            <div class="step-content">
+                <h4 id="step1-title">Pick Your Language</h4>
+                <p id="step1-desc">Choose a language at the top and click "Allow" for your camera.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="step-blob">02</div>
+            <div class="step-content">
+                <h4 id="step2-title">Find a Flat Spot</h4>
+                <p id="step2-desc">Point your camera at the picture.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="step-blob">03</div>
+            <div class="step-content">
+                <h4 id="step3-title">Let's go!</h4>
+                <p id="step3-desc">Listen to the narrative and enjoy our AR!</p>
+            </div>
+        </div>
+    </div>
+</div>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

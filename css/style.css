@@ -1,0 +1,933 @@
+/* --- CORE THEME & VARIABLES --- */
+:root {
+    --primary: #121812;
+    --secondary: #fdfdfd;
+    --accent: #b8860b;
+    --forest: #1b2e1b;
+    --glass: rgba(255, 255, 255, 0.98);
+    --transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    background: var(--secondary);
+    color: var(--primary);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.8;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+/* --- NAVIGATION --- */
+.glass-nav {
+    position: fixed; 
+    top: 0; 
+    width: 100%; 
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 1.2rem 8%; 
+    background: var(--glass);
+    backdrop-filter: blur(15px); 
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+.logo { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 1.6rem; 
+    font-weight: 700; 
+    letter-spacing: -0.5px; 
+}
+.logo span { color: var(--accent); }
+
+.nav-links { list-style: none; display: flex; gap: 30px; }
+.nav-links a { 
+    text-decoration: none; 
+    color: var(--primary); 
+    font-size: 0.85rem; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    transition: var(--transition); 
+}
+.nav-links a.active, .nav-links a:hover { color: var(--accent); font-weight: 600; }
+
+.lang-selector button {
+    background: none; border: 1px solid #eee; padding: 5px 12px;
+    cursor: pointer; font-size: 0.7rem; font-weight: 700; border-radius: 4px;
+    transition: 0.3s;
+}
+.lang-selector button.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+/* --- SPLIT HERO LAYOUT (HOMEPAGE) --- */
+.split-hero {
+    display: flex; 
+    height: 100vh; 
+    width: 100%; 
+    overflow: hidden;
+    padding-top: 80px; /* Accounts for fixed nav */
+}
+
+.hero-image {
+    flex: 1; 
+    background: url('../assets/homepage.jpg') center/cover no-repeat;
+    position: relative; 
+    transition: var(--transition);
+    min-height: 400px; /* Ensures image visibility */
+}
+
+.image-overlay {
+    position: absolute; inset: 0; 
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.4));
+    display: flex; align-items: flex-end; padding: 40px;
+}
+
+.scroll-indicator { color: white; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; }
+
+.hero-content {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 80px; background: #fff;
+}
+
+.content-wrapper { max-width: 500px; animation: fadeInUp 1s ease; }
+.category-tag { color: var(--accent); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; }
+
+#main-title { font-family: 'Playfair Display', serif; font-size: 4rem; line-height: 1.1; margin: 15px 0; }
+.tagline { font-size: 1.2rem; font-style: italic; color: #555; margin-bottom: 40px; }
+
+.synopsis-box { margin-bottom: 40px; border-left: 2px solid var(--accent); padding-left: 25px; }
+.synopsis-box h3 { font-family: 'Playfair Display', serif; margin-bottom: 10px; }
+.synopsis-box p { font-size: 0.95rem; color: #444; }
+
+/* --- SEAMLESS GUIDE LAYOUT --- */
+.container-guide {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 8%;
+    background: var(--secondary); /* Matches body color for seamless look */
+}
+
+.section-header-minimal {
+    margin-bottom: 50px;
+    text-align: left; /* Aligns with the hero text flow */
+}
+
+.section-header-minimal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-top: 10px;
+}
+
+.tutorial-grid-minimal {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 40px;
+}
+
+.step-card-minimal {
+    position: relative;
+    padding-top: 20px;
+    border-top: 1px solid #eee; /* Clean line instead of a box */
+    transition: var(--transition);
+}
+
+.step-card-minimal:hover {
+    border-top-color: var(--accent);
+    transform: translateY(-5px);
+}
+
+.step-num {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.step-card-minimal h4 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.step-card-minimal p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* --- PREVENT CONTENT CUT-OFF --- */
+.split-hero {
+    min-height: 100vh; /* Use min-height so it expands if text is long */
+    height: auto;
+    display: flex;
+    flex-wrap: wrap; 
+}
+
+@media (max-width: 992px) {
+    .split-hero {
+        flex-direction: column;
+    }
+    .hero-image {
+        width: 100%;
+        height: 40vh; /* Scaled for mobile */
+        min-height: 300px;
+    }
+    .hero-content {
+        padding: 60px 8%;
+    }
+    .container-guide {
+        padding: 60px 8%;
+    }
+}
+.container-guide {
+    padding: 80px 5%;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.guide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+
+.guide-subtitle {
+    color: #666;
+    margin-bottom: 60px;
+    font-size: 1.1rem;
+}
+
+.tutorial-timeline {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /* This stops content from being cut off */
+}
+
+.timeline-item {
+    flex: 1;
+    min-width: 250px; /* Best for mobile phones */
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.step-blob {
+    width: 60px;
+    height: 60px;
+    background: #fdf8e1; /* Soft gold background */
+    color: #b8860b; /* Dark gold text */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    border: 2px solid #b8860b;
+}
+
+.step-content h4 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #1a1a1a;
+}
+
+.step-content p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Mobile Fix: Stack them vertically on small screens */
+@media (max-width: 768px) {
+    .tutorial-timeline {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+/* --- PREVENT CUT-OFF & IMPROVE SCROLL --- */
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+    height: auto; /* Allow body to grow */
+    -webkit-overflow-scrolling: touch;
+}
+
+.split-hero {
+    display: flex;
+    min-height: 100vh; /* Changed from height to min-height */
+    width: 100%;
+    padding-top: 80px;
+    flex-wrap: wrap; /* Allows wrapping on small screens */
+}
+
+.hero-image {
+    flex: 1;
+    min-width: 50%;
+    min-height: 400px; /* Ensures image doesn't disappear */
+    background: url('../assets/homepage.jpg') center/cover no-repeat;
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 320px; /* Minimum width for mobile */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 5%;
+    background: #fff;
+}
+
+.content-wrapper {
+    width: 100%;
+    max-width: 550px;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 992px) {
+    .split-hero {
+        flex-direction: column; /* Stack vertically on tablets/phones */
+    }
+    
+    .hero-image {
+        width: 100%;
+        height: 50vh; /* Half screen image on mobile */
+        min-height: 300px;
+    }
+    
+    #main-title {
+        font-size: 2.5rem; /* Scale down title for mobile */
+    }
+}
+
+/* Fix for the tutorial cards being cut off */
+.tutorial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.step-card {
+    height: auto; /* Allow card to grow with text content */
+    min-height: 250px;
+}
+/* --- COMMON CONTAINERS & CARDS --- */
+.container { 
+    max-width: 1100px; 
+    margin: 0 auto; 
+    padding: 160px 20px 80px; /* This 160px creates the gap below the nav bar */
+}
+
+.glass-card, .pro-card {
+    background: white; 
+    padding: 35px; 
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03); 
+    border: 1px solid #eee;
+    transition: var(--transition);
+}
+
+.scene-card {
+    background: white; 
+    padding: 25px; 
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03); 
+    border: 1px solid #eee;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.story-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+
+/* --- BUTTONS --- */
+.cta-group { display: flex; gap: 20px; }
+
+.primary-btn {
+    display: inline-block; padding: 16px 35px; background: var(--primary); color: white;
+    text-decoration: none; border-radius: 4px; font-weight: 600; font-size: 0.9rem;
+    transition: var(--transition); text-align: center;
+}
+
+.secondary-btn {
+    display: inline-block; padding: 16px 35px; border: 1px solid #ddd; color: var(--primary);
+    text-decoration: none; border-radius: 4px; font-weight: 600; font-size: 0.9rem;
+    transition: var(--transition); text-align: center;
+}
+
+.primary-btn:hover { background: var(--accent); transform: translateY(-2px); }
+.secondary-btn:hover { border-color: var(--primary); background: #f9f9f9; }
+
+/* --- MODERN AR BUTTON STYLES --- */
+.ar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: transparent;
+    color: var(--primary);
+    border: 1.5px solid var(--accent);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.ar-btn::before {
+    content: '◈'; 
+    margin-right: 8px;
+    font-size: 1rem;
+    color: var(--accent);
+}
+
+.ar-btn:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(184, 134, 11, 0.3);
+}
+
+.ar-btn:hover::before { color: white; }
+
+/* --- CHARACTER STYLES --- */
+.char-modern-card {
+    display: flex; align-items: center; gap: 25px;
+    background: #fff; padding: 25px; border-radius: 16px;
+    margin-bottom: 25px; border: 1px solid #eee; transition: var(--transition);
+}
+.char-image-container {
+    width: 130px; height: 130px; border-radius: 50%;
+    overflow: hidden; flex-shrink: 0; border: 3px solid var(--accent);
+}
+.char-img { width: 100%; height: 100%; object-fit: cover; }
+
+.char-label {
+    display: block; color: var(--accent); font-size: 0.8rem;
+    font-weight: 700; text-transform: uppercase; margin-bottom: 5px;
+}
+
+/* --- ENHANCED CHARACTER STYLES --- */
+
+/* Title Section */
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 50px;
+    color: var(--primary);
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+    margin: 15px auto;
+}
+
+/* Container Grid */
+.char-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 80px;
+}
+
+/* The Modern Card */
+.char-modern-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; /* Stack vertically for a portrait look */
+    border: 1px solid #f0f0f0;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    height: 100%;
+}
+
+.char-modern-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    border-color: var(--accent);
+}
+
+/* Image Container - Tall Portrait Style */
+.char-image-container {
+    width: 100%;
+    height: 380px; /* Fixed height for consistency */
+    border-radius: 0; /* Square top */
+    border: none;
+    overflow: hidden;
+    position: relative;
+}
+
+.char-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.char-modern-card:hover .char-img {
+    transform: scale(1.1);
+}
+
+/* Text Details Section */
+.char-details {
+    padding: 30px;
+    background: #fff;
+    position: relative;
+    z-index: 2;
+    flex-grow: 1;
+}
+
+.char-label {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(184, 134, 11, 0.3);
+}
+
+.char-details h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+
+.char-details p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Decorative background text */
+.char-modern-card::after {
+    content: "LEGEND";
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 4rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    color: rgba(0,0,0,0.02);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Moral Section Styling */
+.moral-section {
+    background: var(--forest); /* Dark forest green from your variables */
+    color: white;
+    padding: 60px 40px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.moral-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--accent);
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+}
+
+.moral-section ol {
+    list-style: none;
+    padding: 0;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.moral-section li {
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.8;
+    position: relative;
+    padding: 10px 0;
+}
+
+.moral-section li::before {
+    content: "✦";
+    color: var(--accent);
+    margin-right: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .char-image-container {
+        height: 300px;
+    }
+    .char-details h3 {
+        font-size: 1.5rem;
+    }
+}
+
+/* --- MORAL SECTION --- */
+.moral-section {
+    margin-top: 50px; padding: 40px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15px; text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+.moral-section h2 { color: var(--accent); font-family: 'Playfair Display', serif; margin-bottom: 15px; }
+.moral-section p { font-style: italic; font-size: 1.1rem; color: #555; max-width: 800px; margin: 0 auto; }
+.moral-section ol { display: inline-block; text-align: left; max-width: 800px; margin: 20px auto 0; padding-left: 40px; }
+.moral-section li { font-size: 1.1rem; color: #555; line-height: 1.8; margin-bottom: 10px; font-style: italic; }
+
+/* --- TEAM STYLES (UPDATED) --- */
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Slightly tighter grid */
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+.member-card {
+    background: #fff;
+    padding: 35px 25px;
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden; /* Keeps decoration inside */
+}
+
+/* Aesthetic hover effect: Lift up and add subtle shadow */
+.member-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border-color: var(--accent);
+}
+
+/* The Gold "pill" decoration to replace the image aesthetic */
+.member-decoration {
+    width: 40px;
+    height: 3px;
+    background-color: var(--accent);
+    margin-bottom: 20px;
+    border-radius: 10px;
+    opacity: 0.5;
+    transition: var(--transition);
+}
+
+.member-card:hover .member-decoration {
+    width: 60px; /* Expands on hover */
+    opacity: 1;
+}
+
+.member-name {
+    font-family: 'Playfair Display', serif; /* Changed to Serif for elegance */
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.member-id {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: #999;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* --- SUPERVISOR / LECTURER STYLES (UPDATED) --- */
+
+.supervisor-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lecturer-card {
+    display: flex;
+    flex-direction: column; /* Stacks image on top of text */
+    align-items: center;    /* Centers items horizontally */
+    text-align: center;     /* Centers text */
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #fff;
+    /* Optional: Remove border/shadow if you want it to blend in completely, 
+       currently keeping it consistent with the glass/pro card theme */
+    border-radius: 16px; 
+}
+
+.lecturer-img {
+    width: 110px;        /* Smaller size */
+    height: 110px;       /* Equal height for perfect circle */
+    border-radius: 50%;  /* Makes it a circle (not square) */
+    object-fit: cover;   /* Ensures image doesn't stretch */
+    margin-bottom: 20px;
+    border: 3px solid #f0f0f0; /* Subtle border ring */
+    padding: 3px;        /* Space between image and border */
+    transition: var(--transition);
+}
+
+.lecturer-card:hover .lecturer-img {
+    border-color: var(--accent); /* Gold ring on hover */
+}
+
+.lecturer-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+    color: var(--primary);
+}
+
+/* --- STORY GRID IMAGES --- */
+.scene-image-wrapper {
+    width: 100%; aspect-ratio: 1 / 1; 
+    overflow: hidden; border-radius: 8px;
+    margin-bottom: 15px; border: 1px solid #eee;
+    position: relative;
+}
+.scene-square-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.scene-card:hover .scene-square-img { transform: scale(1.05); }
+
+/* --- AESTHETIC PDF SECTION --- */
+.aesthetic-pdf-section {
+    position: relative;
+    margin: 100px auto 60px;
+    padding: 60px 20px;
+    max-width: 900px;
+    display: flex;
+    justify-content: center;
+    overflow: hidden; /* Contains the glow */
+}
+
+/* The Magical Golden Glow Background */
+.glow-orb {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(184, 134, 11, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+    z-index: 0;
+    filter: blur(40px);
+}
+
+/* The Glass Card */
+.glass-panel {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(184, 134, 11, 0.2); /* Subtle Gold Border */
+    padding: 40px 60px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    box-shadow: 0 10px 40px rgba(18, 24, 18, 0.03);
+    transition: all 0.5s ease;
+    width: 100%;
+}
+
+.glass-panel:hover {
+    transform: translateY(-5px);
+    border-color: rgba(184, 134, 11, 0.5);
+    box-shadow: 0 15px 50px rgba(184, 134, 11, 0.1);
+}
+
+/* Icon Styling */
+.pdf-icon-wrapper svg {
+    width: 60px;
+    height: 60px;
+    color: var(--accent); /* Gold color */
+    filter: drop-shadow(0 4px 6px rgba(184, 134, 11, 0.2));
+}
+
+/* Typography */
+.pdf-text-content {
+    flex: 1;
+}
+
+.pdf-text-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.pdf-text-content p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Aesthetic Button */
+.aesthetic-btn {
+    background: var(--primary); /* Dark Forest/Black */
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px; /* Pill shape is more aesthetic */
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    overflow: hidden;
+    position: relative;
+}
+
+.hover-arrow {
+    transform: translateX(0);
+    transition: transform 0.3s ease;
+}
+
+.aesthetic-btn:hover {
+    background: var(--accent); /* Changes to Gold on hover */
+    padding-right: 25px; /* Subtle size shift */
+}
+
+.aesthetic-btn:hover .hover-arrow {
+    transform: translateX(3px);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .glass-panel {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+        gap: 25px;
+    }
+
+    .aesthetic-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+/* --- TUTORIAL SECTION --- */
+.tutorial-section { padding: 80px 5%; background: #fdfdfd; }
+.tutorial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+
+.step-card {
+    background: white; padding: 40px 30px; border-radius: 20px;
+    text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.3s ease; border: 1px solid #eee;
+}
+.step-card:hover { transform: translateY(-10px); border-color: var(--accent); }
+
+.step-icon {
+    width: 50px; height: 50px; background: var(--primary); color: white;
+    border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; margin: 0 auto 20px; font-weight: bold;
+}
+
+/* --- RESPONSIVENESS (MOBILE & WEB) --- */
+
+@media (max-width: 992px) {
+    .split-hero { 
+        flex-direction: column; 
+        height: auto; 
+        min-height: 100vh;
+        padding-top: 120px;
+    }
+
+    .hero-image { 
+        display: block; /* Ensures visibility */
+        width: 100%;
+        height: 45vh; 
+        min-height: 300px;
+        order: -1; 
+    }
+
+    .hero-content { 
+        padding: 40px 20px; 
+    }
+
+    #main-title { font-size: 2.8rem; text-align: center; }
+    .tagline { text-align: center; }
+    .cta-group { justify-content: center; flex-direction: column; }
+    .primary-btn, .secondary-btn { width: 100%; }
+}
+
+@media (max-width: 768px) {
+    .glass-nav {
+        padding: 1rem 5%;
+        flex-direction: column; 
+        gap: 12px;
+        position: fixed; /* Keep it fixed but taller */
+    }
+
+    .nav-links {
+        gap: 10px;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap; 
+    }
+
+    .nav-links a { font-size: 0.7rem; }
+
+    /* Adjust container padding to prevent nav overlap on mobile */
+    .container { padding: 180px 20px 40px; }
+
+    .char-modern-card, .lecturer-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    #main-title { font-size: 2.2rem; }
+    .hero-image { height: 40vh; }
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}

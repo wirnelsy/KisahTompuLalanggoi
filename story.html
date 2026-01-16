@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapters | Tompu Lalangoi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="glass-nav">
+        <div class="logo">Tompu <span>Lalangoi</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html" id="nav-home">Home</a></li>
+            <li><a href="story.html" class="active" id="nav-story">Story</a></li>
+            <li><a href="characters.html" id="nav-chars">Characters</a></li>
+            <li><a href="about.html" id="nav-project">Project</a></li>
+        </ul>
+        <div class="lang-selector">
+            <button onclick="setLanguage('en')" id="btn-en">EN</button>
+            <button onclick="setLanguage('ms')" id="btn-ms">BM</button>
+            <button onclick="setLanguage('dus')" id="btn-dus">DUS</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="section-header">
+            <h2 class="reveal-text" id="chapter-title">Title Loading...</h2>
+            <p id="chapter-subtitle">10 Chapters Loading...</p>
+        </header>
+        
+        <div class="story-grid" id="story-grid"></div>
+		
+	<section class="aesthetic-pdf-section">
+    <div class="glow-orb"></div> <div class="glass-panel">
+        <div class="pdf-icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        
+        <div class="pdf-text-content">
+            <h3>The Legend, Unfolded.</h3>
+            <p>Keep the story of Tompu Lalangoi with you. Download the full illustrated digital edition.</p>
+        </div>
+
+        <button onclick="downloadBookPDF()" class="aesthetic-btn">
+            <span>Download PDF</span>
+            <div class="hover-arrow">→</div>
+        </button>
+    </div>
+	</section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
